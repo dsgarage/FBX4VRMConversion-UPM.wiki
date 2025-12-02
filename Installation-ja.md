@@ -28,16 +28,39 @@ No 'git' executable was found. Please install Git on your system then restart Un
    - Mac: https://git-scm.com/download/mac または `brew install git`
 2. Unity と Unity Hub を完全に終了して再起動
 
+または、下記の手動インストール方法をご利用ください。
+
 ---
 
-## 方法2: ZIPファイルから手動インストール
+## 方法2: UnityPackageからインストール（簡単）
 
 Gitをインストールできない場合はこちらの方法を使用してください。
 
 1. [GitHubリリースページ](https://github.com/dsgarage/FBX4VRMConversion-UPM/releases/tag/v0.0.1) にアクセス
+2. **FBX4VRMConversion-v0.0.1.unitypackage** をダウンロード
+3. Unityプロジェクトを開く
+4. ダウンロードした `.unitypackage` をダブルクリック、またはUnityにドラッグ＆ドロップ
+5. Import ダイアログで **Import** をクリック
+
+```
+YourProject/
+├── Assets/
+│   └── FBX4VRMConversion/  ← ここにインストールされます
+│       ├── Editor/
+│       ├── Runtime/
+│       └── ...
+├── Packages/
+└── ProjectSettings/
+```
+
+---
+
+## 方法3: ZIPファイルからPackagesにインストール（UPM形式）
+
+1. [GitHubリリースページ](https://github.com/dsgarage/FBX4VRMConversion-UPM/releases/tag/v0.0.1) にアクセス
 2. **FBX4VRMConversion-v0.0.1.zip** をダウンロード
 3. ZIPを解凍
-4. 解凍したフォルダを `Packages/com.dsgarage.fbx4vrmconversion` に配置
+4. 解凍したフォルダ `com.dsgarage.fbx4vrmconversion` を `Packages/` フォルダに配置
 
 ```
 YourProject/
@@ -56,7 +79,7 @@ YourProject/
 
 ---
 
-## 方法3: manifest.json で直接指定
+## 方法4: manifest.json で直接指定
 
 `Packages/manifest.json` を編集して以下を追加:
 
@@ -72,13 +95,13 @@ YourProject/
 
 ## 依存パッケージ
 
-以下のパッケージが自動的にインストールされます:
+以下のパッケージが自動的にインストールされます（方法1、4の場合）:
 
 - UniGLTF
 - UniVRM (VRM 0.x)
 - VRM10 (VRM 1.0)
 
-> **手動インストール（方法2）の場合**: 依存パッケージは自動インストールされません。
+> **手動インストール（方法2、3）の場合**: 依存パッケージは自動インストールされません。
 > 別途UniVRMをインストールしてください: https://github.com/vrm-c/UniVRM/releases
 
 ---
@@ -100,7 +123,7 @@ YourProject/
 
 - GitがインストールされているかPCで確認してください
 - Unityを再起動してみてください
-- [方法2](#方法2-zipファイルから手動インストール) を試してください
+- [方法2](#方法2-unitypackageからインストール簡単) を試してください
 
 ### 依存パッケージのエラー
 

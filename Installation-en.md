@@ -28,16 +28,39 @@ No 'git' executable was found. Please install Git on your system then restart Un
    - Mac: https://git-scm.com/download/mac or `brew install git`
 2. Completely close Unity and Unity Hub, then restart
 
+Or use the manual installation methods below.
+
 ---
 
-## Method 2: Manual Installation from ZIP
+## Method 2: Install from UnityPackage (Easy)
 
 Use this method if you cannot install Git.
 
 1. Go to [GitHub Releases page](https://github.com/dsgarage/FBX4VRMConversion-UPM/releases/tag/v0.0.1)
+2. Download **FBX4VRMConversion-v0.0.1.unitypackage**
+3. Open your Unity project
+4. Double-click the downloaded `.unitypackage` or drag & drop it into Unity
+5. Click **Import** in the Import dialog
+
+```
+YourProject/
+├── Assets/
+│   └── FBX4VRMConversion/  ← Installed here
+│       ├── Editor/
+│       ├── Runtime/
+│       └── ...
+├── Packages/
+└── ProjectSettings/
+```
+
+---
+
+## Method 3: Install from ZIP to Packages (UPM Format)
+
+1. Go to [GitHub Releases page](https://github.com/dsgarage/FBX4VRMConversion-UPM/releases/tag/v0.0.1)
 2. Download **FBX4VRMConversion-v0.0.1.zip**
 3. Extract the ZIP
-4. Place the extracted folder at `Packages/com.dsgarage.fbx4vrmconversion`
+4. Place the extracted folder `com.dsgarage.fbx4vrmconversion` in the `Packages/` folder
 
 ```
 YourProject/
@@ -56,7 +79,7 @@ YourProject/
 
 ---
 
-## Method 3: Direct manifest.json Edit
+## Method 4: Direct manifest.json Edit
 
 Edit `Packages/manifest.json` and add:
 
@@ -72,13 +95,13 @@ Edit `Packages/manifest.json` and add:
 
 ## Dependencies
 
-The following packages are automatically installed:
+The following packages are automatically installed (Methods 1, 4):
 
 - UniGLTF
 - UniVRM (VRM 0.x)
 - VRM10 (VRM 1.0)
 
-> **For manual installation (Method 2)**: Dependencies are NOT automatically installed.
+> **For manual installation (Methods 2, 3)**: Dependencies are NOT automatically installed.
 > Install UniVRM separately: https://github.com/vrm-c/UniVRM/releases
 
 ---
@@ -100,7 +123,7 @@ After installation, the following menu items will be available:
 
 - Make sure Git is installed on your computer
 - Try restarting Unity
-- Try [Method 2](#method-2-manual-installation-from-zip)
+- Try [Method 2](#method-2-install-from-unitypackage-easy)
 
 ### Dependency Errors
 
