@@ -1,6 +1,8 @@
 # インストール
 
-## Unity Package Manager (推奨)
+## 方法1: Unity Package Manager (推奨)
+
+> ⚠️ **注意**: この方法にはGitのインストールが必要です
 
 1. **Window > Package Manager** を開く
 2. 左上の **+** ボタンをクリック
@@ -13,7 +15,48 @@ https://github.com/dsgarage/FBX4VRMConversion-UPM.git#v0.0.1
 
 5. **Add** をクリック
 
-## manifest.json で直接指定
+### Gitがインストールされていない場合
+
+エラーメッセージ:
+```
+No 'git' executable was found. Please install Git on your system then restart Unity and Unity Hub
+```
+
+**解決方法**:
+1. Gitをインストール
+   - Windows: https://git-scm.com/download/win
+   - Mac: https://git-scm.com/download/mac または `brew install git`
+2. Unity と Unity Hub を完全に終了して再起動
+
+---
+
+## 方法2: ZIPファイルから手動インストール
+
+Gitをインストールできない場合はこちらの方法を使用してください。
+
+1. [GitHubリリースページ](https://github.com/dsgarage/FBX4VRMConversion-UPM/releases/tag/v0.0.1) にアクセス
+2. **FBX4VRMConversion-v0.0.1.zip** をダウンロード
+3. ZIPを解凍
+4. 解凍したフォルダを `Packages/com.dsgarage.fbx4vrmconversion` に配置
+
+```
+YourProject/
+├── Assets/
+├── Packages/
+│   ├── com.dsgarage.fbx4vrmconversion/  ← ここに配置
+│   │   ├── Editor/
+│   │   ├── Runtime/
+│   │   ├── package.json
+│   │   └── ...
+│   └── manifest.json
+└── ProjectSettings/
+```
+
+5. Unityを再起動
+
+---
+
+## 方法3: manifest.json で直接指定
 
 `Packages/manifest.json` を編集して以下を追加:
 
@@ -25,6 +68,8 @@ https://github.com/dsgarage/FBX4VRMConversion-UPM.git#v0.0.1
 }
 ```
 
+---
+
 ## 依存パッケージ
 
 以下のパッケージが自動的にインストールされます:
@@ -32,6 +77,11 @@ https://github.com/dsgarage/FBX4VRMConversion-UPM.git#v0.0.1
 - UniGLTF
 - UniVRM (VRM 0.x)
 - VRM10 (VRM 1.0)
+
+> **手動インストール（方法2）の場合**: 依存パッケージは自動インストールされません。
+> 別途UniVRMをインストールしてください: https://github.com/vrm-c/UniVRM/releases
+
+---
 
 ## インストール確認
 
@@ -42,12 +92,15 @@ https://github.com/dsgarage/FBX4VRMConversion-UPM.git#v0.0.1
 - **Tools > FBX4VRM > Bone Check**
 - **Tools > FBX4VRM > Shader Check**
 
+---
+
 ## トラブルシューティング
 
 ### パッケージが見つからない
 
 - GitがインストールされているかPCで確認してください
 - Unityを再起動してみてください
+- [方法2](#方法2-zipファイルから手動インストール) を試してください
 
 ### 依存パッケージのエラー
 
